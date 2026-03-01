@@ -1,0 +1,42 @@
+{% extends 'edit.html.twig' %}
+
+{% block title %}Clients{% endblock %}
+
+{% block body %}
+    <h1>Liste des Clients</h1>
+    <a href="{{ path('client_new') }}">Créer un nouveau client</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Produits</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for client in clients %}
+            <tr>
+                <td>{{ client.id }}</td>
+                <td>{{ client.name }}</td>
+                <td>{{ client.email }}</td>
+                <td>
+                    {% for product in client.products %}
+                        {{ product.name }}<br>
+                    {% endfor %}
+                </td>
+                <td>
+                    <a href="{{ path('client_show', {'id': client.id}) }}">Voir</a>
+                    <a href="{{ path('client_edit', {'id': client.id}) }}">Modifier</a>
+                    <form method="post" action="{{ path('client_delete', {'id': client.id}) }}" style="display: inline-block;">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ client.id) }}">
+                        <button type="submit">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
